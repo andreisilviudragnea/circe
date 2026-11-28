@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+  <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="generator" content="Typelevel Laika + Helium Theme" />
+  <title>Quick Start</title>
+  
+  <meta name="author" content="Travis Brown"/>
+  
+  <meta name="author" content="Zach McCoy"/>
+  
+  <meta name="author" content="Darren Gibson"/>
+  
+  <meta name="author" content="Erlend Hamnaberg"/>
+  
+  
+  <meta name="description" content="Circe docs"/>
+  
+  
+  
+  <link rel="icon" sizes="32x32" type="image/png" href="images/circe_light_no_border_146x173.png"/>
+  
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700">
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Fira+Mono:500">
+  
+  <link rel="stylesheet" type="text/css" href="helium/site/icofont.min.css" />
+    <link rel="stylesheet" type="text/css" href="helium/site/laika-helium.css" />
+  <script src="helium/site/laika-helium.js"></script>
+  
+  
+  <script> /* for avoiding page load transitions */ </script>
+</head>
+
+  <body>
+
+    <header id="top-bar" class="light-default dark-default">
+
+  <div class="row">
+    <a id="nav-icon">
+      <i class="icofont-laika navigationMenu" title="Navigation">&#xefa2;</i>
+    </a>
+    
+    
+  </div>
+
+  <a class="image-link" href="https://github.com/circe/circe"><img src="images/circe_light_no_border_146x173.png" alt="circe logo"></a>
+
+  <div class="row links">
+    
+    <a class="icon-link svg-link" href="https://github.com/andreisilviudragnea/circe"><span class="github" title="Source Code"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+  <g class="svg-shape">
+    <path d="M49.995,1c-27.609,-0 -49.995,22.386 -49.995,50.002c-0,22.09 14.325,40.83 34.194,47.444c2.501,0.458 3.413,-1.086 3.413,-2.412c0,-1.185 -0.043,-4.331 -0.067,-8.503c-13.908,3.021 -16.843,-6.704 -16.843,-6.704c-2.274,-5.773 -5.552,-7.311 -5.552,-7.311c-4.54,-3.103 0.344,-3.042 0.344,-3.042c5.018,0.356 7.658,5.154 7.658,5.154c4.46,7.64 11.704,5.433 14.552,4.156c0.454,-3.232 1.744,-5.436 3.174,-6.685c-11.102,-1.262 -22.775,-5.553 -22.775,-24.713c-0,-5.457 1.949,-9.92 5.147,-13.416c-0.516,-1.265 -2.231,-6.348 0.488,-13.233c0,0 4.199,-1.344 13.751,5.126c3.988,-1.108 8.266,-1.663 12.518,-1.682c4.245,0.019 8.523,0.574 12.517,1.682c9.546,-6.47 13.736,-5.126 13.736,-5.126c2.728,6.885 1.013,11.968 0.497,13.233c3.204,3.496 5.141,7.959 5.141,13.416c0,19.209 -11.691,23.436 -22.83,24.673c1.795,1.544 3.394,4.595 3.394,9.26c0,6.682 -0.061,12.076 -0.061,13.715c0,1.338 0.899,2.894 3.438,2.406c19.853,-6.627 34.166,-25.354 34.166,-47.438c-0,-27.616 -22.389,-50.002 -50.005,-50.002"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link glyph-link" href="https://discord.gg/XF3CXcMzqD"><i class="icofont-laika chat" title="Chat">&#xeed5;</i></a>
+    
+  </div>  
+
+</header>
+    
+    <nav id="sidebar">
+
+  <div class="row">
+    
+    <a class="icon-link svg-link" href="https://github.com/andreisilviudragnea/circe"><span class="github" title="Source Code"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+  <g class="svg-shape">
+    <path d="M49.995,1c-27.609,-0 -49.995,22.386 -49.995,50.002c-0,22.09 14.325,40.83 34.194,47.444c2.501,0.458 3.413,-1.086 3.413,-2.412c0,-1.185 -0.043,-4.331 -0.067,-8.503c-13.908,3.021 -16.843,-6.704 -16.843,-6.704c-2.274,-5.773 -5.552,-7.311 -5.552,-7.311c-4.54,-3.103 0.344,-3.042 0.344,-3.042c5.018,0.356 7.658,5.154 7.658,5.154c4.46,7.64 11.704,5.433 14.552,4.156c0.454,-3.232 1.744,-5.436 3.174,-6.685c-11.102,-1.262 -22.775,-5.553 -22.775,-24.713c-0,-5.457 1.949,-9.92 5.147,-13.416c-0.516,-1.265 -2.231,-6.348 0.488,-13.233c0,0 4.199,-1.344 13.751,5.126c3.988,-1.108 8.266,-1.663 12.518,-1.682c4.245,0.019 8.523,0.574 12.517,1.682c9.546,-6.47 13.736,-5.126 13.736,-5.126c2.728,6.885 1.013,11.968 0.497,13.233c3.204,3.496 5.141,7.959 5.141,13.416c0,19.209 -11.691,23.436 -22.83,24.673c1.795,1.544 3.394,4.595 3.394,9.26c0,6.682 -0.061,12.076 -0.061,13.715c0,1.338 0.899,2.894 3.438,2.406c19.853,-6.627 34.166,-25.354 34.166,-47.438c-0,-27.616 -22.389,-50.002 -50.005,-50.002"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link glyph-link" href="https://discord.gg/XF3CXcMzqD"><i class="icofont-laika chat" title="Chat">&#xeed5;</i></a>
+    
+  </div>
+
+  <ul class="nav-list">
+    <li class="level1 active nav-leaf"><a href="#">Quick Start</a></li>
+    <li class="level1 nav-leaf"><a href="parsing.html">Parsing JSON</a></li>
+    <li class="level1 nav-leaf"><a href="cursors.html">Traversing and modifying JSON</a></li>
+    <li class="level1 nav-node"><a href="codecs/">Encoding and Decoding</a></li>
+    <li class="level2 nav-leaf"><a href="codecs/semiauto-derivation.html">Semi-automatic Derivation</a></li>
+    <li class="level2 nav-leaf"><a href="codecs/auto-derivation.html">Automatic Derivation</a></li>
+    <li class="level2 nav-leaf"><a href="codecs/custom-codecs.html">Custom Codecs</a></li>
+    <li class="level2 nav-leaf"><a href="codecs/adt.html">ADT (Algebraic Data Types)</a></li>
+    <li class="level2 nav-leaf"><a href="codecs/testing.html">Codec Testing</a></li>
+    <li class="level2 nav-leaf"><a href="codecs/known-issues.html">Warnings and known issues</a></li>
+    <li class="level2 nav-leaf"><a href="codecs/recursive-adt.html">Recursive ADT (Algebraic Data Types)</a></li>
+    <li class="level1 nav-leaf"><a href="optics.html">Optics</a></li>
+    <li class="level1 nav-leaf"><a href="performance.html">Performance</a></li>
+    <li class="level1 nav-header">Related Projects</li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-fs2">circe-fs2</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-iteratee">circe-iteratee</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-generic-extras">circe-generic-extras</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-derivation">circe-derivation</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-optics">circe-optics</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-droste">circe-droste</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-spire">circe-spire</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-config">circe-config</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-yaml">circe-yaml</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-bson">circe-bson</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-schema">circe-schema</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-golden">circe-golden</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-json-schema">circe-json-schema</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-jackson">circe-jackson</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-argus">circe-argus</a></li>
+  </ul>
+
+</nav>
+
+    <div id="container">
+
+      
+<nav id="page-nav">
+  <p class="header"><a href="#">Quick Start</a></p>
+
+  <ul class="nav-list">
+  </ul>
+
+  <p class="footer"></p>
+</nav>
+
+
+      <main class="content">
+
+        <h1 id="quick-start" class="title">Quick Start</h1>
+        <p>circe is published to <a href="http://search.maven.org/">Maven Central</a> and cross-built for Scala 2.12, 2.13 and 3.x,
+        so you can just add the following to your build:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">val</span><span> </span><span class="identifier">circeVersion</span><span> = </span><span class="string-literal">&quot;0.14-03e87c2-SNAPSHOT&quot;</span><span>
+
+</span><span class="identifier">libraryDependencies</span><span> ++= </span><span class="type-name">Seq</span><span>(
+  </span><span class="string-literal">&quot;io.circe&quot;</span><span> %% </span><span class="string-literal">&quot;circe-core&quot;</span><span>,
+  </span><span class="string-literal">&quot;io.circe&quot;</span><span> %% </span><span class="string-literal">&quot;circe-generic&quot;</span><span>,
+  </span><span class="string-literal">&quot;io.circe&quot;</span><span> %% </span><span class="string-literal">&quot;circe-parser&quot;</span><span>
+).</span><span class="identifier">map</span><span>(</span><span class="identifier">_</span><span> % </span><span class="identifier">circeVersion</span><span>)</span></code></pre>
+        <p>In case of large or deep-nested case classes, there is a chance to get stack overflow during compilation,
+        please refer to <a href="codecs/known-issues.html">known-issues</a> for workaround.</p>
+        <p>If you&#39;re using the <code>@JsonCodec</code> macro annotations in circe&#39;s <code>generic-extras</code> module,
+        you&#39;ll need to add <code>-Ymacro-annotations</code> to your compiler options on Scala 2.13,
+        or include the <a href="http://docs.scala-lang.org/overviews/macros/paradise.html">Macro Paradise</a> compiler plugin in your build on
+        earlier Scala versions:</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">addCompilerPlugin</span><span>(
+  </span><span class="string-literal">&quot;org.scalamacros&quot;</span><span> % </span><span class="string-literal">&quot;paradise&quot;</span><span> % </span><span class="string-literal">&quot;2.1.1&quot;</span><span> </span><span class="identifier">cross</span><span> </span><span class="type-name">CrossVersion</span><span>.</span><span class="identifier">full</span><span>
+)</span></code></pre>
+        <p>Then type <code>sbt console</code> to start a REPL and then paste the following (this will also work from the
+        root directory of this repository):</p>
+        <pre><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">io</span><span>.</span><span class="identifier">circe</span><span>.</span><span class="identifier">_</span><span>, </span><span class="identifier">io</span><span>.</span><span class="identifier">circe</span><span>.</span><span class="identifier">generic</span><span>.</span><span class="identifier">auto</span><span>.</span><span class="identifier">_</span><span>, </span><span class="identifier">io</span><span>.</span><span class="identifier">circe</span><span>.</span><span class="identifier">parser</span><span>.</span><span class="identifier">_</span><span>, </span><span class="identifier">io</span><span>.</span><span class="identifier">circe</span><span>.</span><span class="identifier">syntax</span><span>.</span><span class="identifier">_</span><span>
+
+</span><span class="keyword">sealed</span><span> </span><span class="keyword">trait</span><span> </span><span class="type-name">Foo</span><span>
+</span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">Bar</span><span>(</span><span class="identifier">xs</span><span>: </span><span class="type-name">Vector</span><span>[</span><span class="type-name">String</span><span>]) </span><span class="keyword">extends</span><span> </span><span class="type-name">Foo</span><span>
+</span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">Qux</span><span>(</span><span class="identifier">i</span><span>: </span><span class="type-name">Int</span><span>, </span><span class="identifier">d</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Double</span><span>]) </span><span class="keyword">extends</span><span> </span><span class="type-name">Foo</span><span>
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">foo</span><span>: </span><span class="type-name">Foo</span><span> = </span><span class="type-name">Qux</span><span>(</span><span class="number-literal">13</span><span>, </span><span class="type-name">Some</span><span>(</span><span class="number-literal">14.0</span><span>))
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">json</span><span> = </span><span class="identifier">foo</span><span>.</span><span class="identifier">asJson</span><span>.</span><span class="identifier">noSpaces</span><span>
+</span><span class="identifier">println</span><span>(</span><span class="identifier">json</span><span>)
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">decodedFoo</span><span> = </span><span class="identifier">decode</span><span>[</span><span class="type-name">Foo</span><span>](</span><span class="identifier">json</span><span>)
+</span><span class="identifier">println</span><span>(</span><span class="identifier">decodedFoo</span><span>)</span></code></pre>
+        <p>Alternatively you can experiment with circe directly in your browser by clicking the <code>Run</code> button in the code block and
+        making modifications in the code.</p>
+        <p>No boilerplate, no runtime reflection.</p>
+
+        
+<hr class="footer-rule"/>
+<footer>
+  Site generated by <a href="https://typelevel.org/Laika/">Laika</a> with the Helium theme.
+</footer>
+
+
+      </main>
+
+    </div>
+
+  </body>
+
+</html>

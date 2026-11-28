@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+  <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="generator" content="Typelevel Laika + Helium Theme" />
+  <title>Performance</title>
+  
+  <meta name="author" content="Travis Brown"/>
+  
+  <meta name="author" content="Zach McCoy"/>
+  
+  <meta name="author" content="Darren Gibson"/>
+  
+  <meta name="author" content="Erlend Hamnaberg"/>
+  
+  
+  <meta name="description" content="Circe docs"/>
+  
+  
+  
+  <link rel="icon" sizes="32x32" type="image/png" href="images/circe_light_no_border_146x173.png"/>
+  
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700">
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Fira+Mono:500">
+  
+  <link rel="stylesheet" type="text/css" href="helium/site/icofont.min.css" />
+    <link rel="stylesheet" type="text/css" href="helium/site/laika-helium.css" />
+  <script src="helium/site/laika-helium.js"></script>
+  
+  
+  <script> /* for avoiding page load transitions */ </script>
+</head>
+
+  <body>
+
+    <header id="top-bar" class="light-default dark-default">
+
+  <div class="row">
+    <a id="nav-icon">
+      <i class="icofont-laika navigationMenu" title="Navigation">&#xefa2;</i>
+    </a>
+    
+    
+  </div>
+
+  <a class="image-link" href="https://github.com/circe/circe"><img src="images/circe_light_no_border_146x173.png" alt="circe logo"></a>
+
+  <div class="row links">
+    
+    <a class="icon-link svg-link" href="https://github.com/andreisilviudragnea/circe"><span class="github" title="Source Code"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+  <g class="svg-shape">
+    <path d="M49.995,1c-27.609,-0 -49.995,22.386 -49.995,50.002c-0,22.09 14.325,40.83 34.194,47.444c2.501,0.458 3.413,-1.086 3.413,-2.412c0,-1.185 -0.043,-4.331 -0.067,-8.503c-13.908,3.021 -16.843,-6.704 -16.843,-6.704c-2.274,-5.773 -5.552,-7.311 -5.552,-7.311c-4.54,-3.103 0.344,-3.042 0.344,-3.042c5.018,0.356 7.658,5.154 7.658,5.154c4.46,7.64 11.704,5.433 14.552,4.156c0.454,-3.232 1.744,-5.436 3.174,-6.685c-11.102,-1.262 -22.775,-5.553 -22.775,-24.713c-0,-5.457 1.949,-9.92 5.147,-13.416c-0.516,-1.265 -2.231,-6.348 0.488,-13.233c0,0 4.199,-1.344 13.751,5.126c3.988,-1.108 8.266,-1.663 12.518,-1.682c4.245,0.019 8.523,0.574 12.517,1.682c9.546,-6.47 13.736,-5.126 13.736,-5.126c2.728,6.885 1.013,11.968 0.497,13.233c3.204,3.496 5.141,7.959 5.141,13.416c0,19.209 -11.691,23.436 -22.83,24.673c1.795,1.544 3.394,4.595 3.394,9.26c0,6.682 -0.061,12.076 -0.061,13.715c0,1.338 0.899,2.894 3.438,2.406c19.853,-6.627 34.166,-25.354 34.166,-47.438c-0,-27.616 -22.389,-50.002 -50.005,-50.002"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link glyph-link" href="https://discord.gg/XF3CXcMzqD"><i class="icofont-laika chat" title="Chat">&#xeed5;</i></a>
+    
+  </div>  
+
+</header>
+    
+    <nav id="sidebar">
+
+  <div class="row">
+    
+    <a class="icon-link svg-link" href="https://github.com/andreisilviudragnea/circe"><span class="github" title="Source Code"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+  <g class="svg-shape">
+    <path d="M49.995,1c-27.609,-0 -49.995,22.386 -49.995,50.002c-0,22.09 14.325,40.83 34.194,47.444c2.501,0.458 3.413,-1.086 3.413,-2.412c0,-1.185 -0.043,-4.331 -0.067,-8.503c-13.908,3.021 -16.843,-6.704 -16.843,-6.704c-2.274,-5.773 -5.552,-7.311 -5.552,-7.311c-4.54,-3.103 0.344,-3.042 0.344,-3.042c5.018,0.356 7.658,5.154 7.658,5.154c4.46,7.64 11.704,5.433 14.552,4.156c0.454,-3.232 1.744,-5.436 3.174,-6.685c-11.102,-1.262 -22.775,-5.553 -22.775,-24.713c-0,-5.457 1.949,-9.92 5.147,-13.416c-0.516,-1.265 -2.231,-6.348 0.488,-13.233c0,0 4.199,-1.344 13.751,5.126c3.988,-1.108 8.266,-1.663 12.518,-1.682c4.245,0.019 8.523,0.574 12.517,1.682c9.546,-6.47 13.736,-5.126 13.736,-5.126c2.728,6.885 1.013,11.968 0.497,13.233c3.204,3.496 5.141,7.959 5.141,13.416c0,19.209 -11.691,23.436 -22.83,24.673c1.795,1.544 3.394,4.595 3.394,9.26c0,6.682 -0.061,12.076 -0.061,13.715c0,1.338 0.899,2.894 3.438,2.406c19.853,-6.627 34.166,-25.354 34.166,-47.438c-0,-27.616 -22.389,-50.002 -50.005,-50.002"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link glyph-link" href="https://discord.gg/XF3CXcMzqD"><i class="icofont-laika chat" title="Chat">&#xeed5;</i></a>
+    
+  </div>
+
+  <ul class="nav-list">
+    <li class="level1 nav-leaf"><a href="quickstart.html">Quick Start</a></li>
+    <li class="level1 nav-leaf"><a href="parsing.html">Parsing JSON</a></li>
+    <li class="level1 nav-leaf"><a href="cursors.html">Traversing and modifying JSON</a></li>
+    <li class="level1 nav-node"><a href="codecs/">Encoding and Decoding</a></li>
+    <li class="level2 nav-leaf"><a href="codecs/semiauto-derivation.html">Semi-automatic Derivation</a></li>
+    <li class="level2 nav-leaf"><a href="codecs/auto-derivation.html">Automatic Derivation</a></li>
+    <li class="level2 nav-leaf"><a href="codecs/custom-codecs.html">Custom Codecs</a></li>
+    <li class="level2 nav-leaf"><a href="codecs/adt.html">ADT (Algebraic Data Types)</a></li>
+    <li class="level2 nav-leaf"><a href="codecs/testing.html">Codec Testing</a></li>
+    <li class="level2 nav-leaf"><a href="codecs/known-issues.html">Warnings and known issues</a></li>
+    <li class="level2 nav-leaf"><a href="codecs/recursive-adt.html">Recursive ADT (Algebraic Data Types)</a></li>
+    <li class="level1 nav-leaf"><a href="optics.html">Optics</a></li>
+    <li class="level1 active nav-leaf"><a href="#">Performance</a></li>
+    <li class="level1 nav-header">Related Projects</li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-fs2">circe-fs2</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-iteratee">circe-iteratee</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-generic-extras">circe-generic-extras</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-derivation">circe-derivation</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-optics">circe-optics</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-droste">circe-droste</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-spire">circe-spire</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-config">circe-config</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-yaml">circe-yaml</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-bson">circe-bson</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-schema">circe-schema</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-golden">circe-golden</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-json-schema">circe-json-schema</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-jackson">circe-jackson</a></li>
+    <li class="level2 nav-leaf"><a href="https://github.com/circe/circe-argus">circe-argus</a></li>
+  </ul>
+
+</nav>
+
+    <div id="container">
+
+      
+<nav id="page-nav">
+  <p class="header"><a href="#">Performance</a></p>
+
+  <ul class="nav-list">
+  </ul>
+
+  <p class="footer"></p>
+</nav>
+
+
+      <main class="content">
+
+        <h1 id="performance" class="title">Performance</h1>
+        <p>circe aims to be more focused on performance. I&#39;m still experimenting with the right balance, but I&#39;m
+        open to using mutability, inheritance, and all kinds of other horrible things under the hood if they
+        make circe faster (the public API does not and will never expose any of this, though).</p>
+        <p><a href="https://github.com/circe/circe-benchmarks/blob/9edb76ef0de7e59fa101db0058ccc2a83253dd80/src/main/scala/io/circe/benchmarks/Benchmark.scala">My initial benchmarks</a> suggest this is at least kind of working (higher numbers are
+        better):</p>
+        <pre><code>Benchmark                          Mode  Cnt        Score       Error  Units
+DecodingBenchmark.decodeFoosC     thrpt   40     3711.680 ±    22.766  ops/s
+DecodingBenchmark.decodeFoosA     thrpt   40     1519.045 ±    11.373  ops/s
+DecodingBenchmark.decodeFoosP     thrpt   40     2032.834 ±    27.033  ops/s
+DecodingBenchmark.decodeFoosPico  thrpt   40     2003.106 ±    10.463  ops/s
+DecodingBenchmark.decodeFoosS     thrpt   40     7053.699 ±    35.127  ops/s
+
+DecodingBenchmark.decodeIntsC     thrpt   40    19101.875 ±   324.123  ops/s
+DecodingBenchmark.decodeIntsA     thrpt   40     8000.093 ±   215.702  ops/s
+DecodingBenchmark.decodeIntsP     thrpt   40    18160.031 ±    68.777  ops/s
+DecodingBenchmark.decodeIntsPico  thrpt   40    11979.085 ±    89.793  ops/s
+DecodingBenchmark.decodeIntsS     thrpt   40    81279.228 ±  1203.751  ops/s
+
+EncodingBenchmark.encodeFoosC     thrpt   40     7353.158 ±   133.633  ops/s
+EncodingBenchmark.encodeFoosA     thrpt   40     5638.358 ±    30.315  ops/s
+EncodingBenchmark.encodeFoosP     thrpt   40     2324.075 ±    17.868  ops/s
+EncodingBenchmark.encodeFoosPico  thrpt   40     5056.317 ±    45.876  ops/s
+EncodingBenchmark.encodeFoosS     thrpt   40     5307.422 ±    29.666  ops/s
+
+EncodingBenchmark.encodeIntsC     thrpt   40   117885.093 ±  2151.059  ops/s
+EncodingBenchmark.encodeIntsA     thrpt   40    72986.276 ±  1561.295  ops/s
+EncodingBenchmark.encodeIntsP     thrpt   40    55117.582 ±   650.154  ops/s
+EncodingBenchmark.encodeIntsPico  thrpt   40    31602.757 ±   351.578  ops/s
+EncodingBenchmark.encodeIntsS     thrpt   40    40509.667 ±   560.439  ops/s
+
+ParsingBenchmark.parseFoosC       thrpt   40     2869.779 ±    61.898  ops/s
+ParsingBenchmark.parseFoosA       thrpt   40     2615.299 ±    25.881  ops/s
+ParsingBenchmark.parseFoosP       thrpt   40     1970.493 ±    90.383  ops/s
+ParsingBenchmark.parseFoosPico    thrpt   40     3113.232 ±    29.081  ops/s
+ParsingBenchmark.parseFoosS       thrpt   40     3725.056 ±    68.794  ops/s
+
+ParsingBenchmark.parseIntsC       thrpt   40    13062.151 ±   209.713  ops/s
+ParsingBenchmark.parseIntsA       thrpt   40    11066.850 ±   159.308  ops/s
+ParsingBenchmark.parseIntsP       thrpt   40    18980.265 ±    91.351  ops/s
+ParsingBenchmark.parseIntsPico    thrpt   40    15184.314 ±    37.808  ops/s
+ParsingBenchmark.parseIntsS       thrpt   40    15495.935 ±   388.922  ops/s
+
+PrintingBenchmark.printFoosC      thrpt   40     4090.218 ±    38.804  ops/s
+PrintingBenchmark.printFoosA      thrpt   40     2863.570 ±    19.091  ops/s
+PrintingBenchmark.printFoosP      thrpt   40     9042.816 ±    49.199  ops/s
+PrintingBenchmark.printFoosPico   thrpt   40     4759.601 ±    20.467  ops/s
+PrintingBenchmark.printFoosS      thrpt   40     7297.047 ±    28.168  ops/s
+
+PrintingBenchmark.printIntsC      thrpt   40    24596.715 ±    66.366  ops/s
+PrintingBenchmark.printIntsA      thrpt   40    15611.121 ±   140.017  ops/s
+PrintingBenchmark.printIntsP      thrpt   40    66283.874 ±   731.534  ops/s
+PrintingBenchmark.printIntsPico   thrpt   40    23703.796 ±   188.186  ops/s
+PrintingBenchmark.printIntsS      thrpt   40    53015.753 ±   462.472  ops/s</code></pre>
+        <p>And allocation rates (lower is better):</p>
+        <pre><code>Benchmark                                              Mode  Cnt        Score        Error   Units
+
+DecodingBenchmark.decodeFoosC:gc.alloc.rate.norm      thrpt   20  1308424.455 ±      0.881    B/op
+DecodingBenchmark.decodeFoosA:gc.alloc.rate.norm      thrpt   20  3779097.640 ±      2.456    B/op
+DecodingBenchmark.decodeFoosP:gc.alloc.rate.norm      thrpt   20  2201336.820 ±      1.588    B/op
+DecodingBenchmark.decodeFoosPico:gc.alloc.rate.norm   thrpt   20   506696.832 ±      1.608    B/op
+DecodingBenchmark.decodeFoosS:gc.alloc.rate.norm      thrpt   20   273184.238 ±      0.458    B/op
+
+DecodingBenchmark.decodeIntsC:gc.alloc.rate.norm      thrpt   20   291360.090 ±      0.174    B/op
+DecodingBenchmark.decodeIntsA:gc.alloc.rate.norm      thrpt   20   655448.200 ±      0.387    B/op
+DecodingBenchmark.decodeIntsP:gc.alloc.rate.norm      thrpt   20   369144.097 ±      0.189    B/op
+DecodingBenchmark.decodeIntsPico:gc.alloc.rate.norm   thrpt   20   235400.144 ±      0.280    B/op
+DecodingBenchmark.decodeIntsS:gc.alloc.rate.norm      thrpt   20    38136.021 ±      0.041    B/op
+
+EncodingBenchmark.encodeFoosC:gc.alloc.rate.norm      thrpt   20   395272.225 ±      0.433    B/op
+EncodingBenchmark.encodeFoosA:gc.alloc.rate.norm      thrpt   20   521136.306 ±      0.595    B/op
+EncodingBenchmark.encodeFoosP:gc.alloc.rate.norm      thrpt   20  1367800.719 ±      7.263    B/op
+EncodingBenchmark.encodeFoosPico:gc.alloc.rate.norm   thrpt   20   281992.346 ±      0.674    B/op
+EncodingBenchmark.encodeFoosS:gc.alloc.rate.norm      thrpt   20   377856.318 ±      0.615    B/op
+
+EncodingBenchmark.encodeIntsC:gc.alloc.rate.norm      thrpt   20    64160.016 ±      7.129    B/op
+EncodingBenchmark.encodeIntsA:gc.alloc.rate.norm      thrpt   20    80152.023 ±      0.044    B/op
+EncodingBenchmark.encodeIntsP:gc.alloc.rate.norm      thrpt   20    71352.030 ±      0.058    B/op
+EncodingBenchmark.encodeIntsPico:gc.alloc.rate.norm   thrpt   20    58992.057 ±      0.115    B/op
+EncodingBenchmark.encodeIntsS:gc.alloc.rate.norm      thrpt   20    76176.042 ±      0.081    B/op
+
+ParsingBenchmark.parseFoosC:gc.alloc.rate.norm        thrpt   20   765800.586 ±      1.133    B/op
+ParsingBenchmark.parseFoosA:gc.alloc.rate.norm        thrpt   20  1488760.635 ±      1.228    B/op
+ParsingBenchmark.parseFoosP:gc.alloc.rate.norm        thrpt   20   987720.805 ±      1.551    B/op
+ParsingBenchmark.parseFoosPico:gc.alloc.rate.norm     thrpt   20   639464.525 ±      1.014    B/op
+ParsingBenchmark.parseFoosS:gc.alloc.rate.norm        thrpt   20   252256.440 ±      0.838    B/op
+
+ParsingBenchmark.parseIntsC:gc.alloc.rate.norm        thrpt   20   121272.129 ±      0.250    B/op
+ParsingBenchmark.parseIntsA:gc.alloc.rate.norm        thrpt   20   310280.151 ±      0.289    B/op
+ParsingBenchmark.parseIntsP:gc.alloc.rate.norm        thrpt   20   216448.089 ±      0.171    B/op
+ParsingBenchmark.parseIntsPico:gc.alloc.rate.norm     thrpt   20   141808.118 ±      0.239    B/op
+ParsingBenchmark.parseIntsS:gc.alloc.rate.norm        thrpt   20   109000.117 ±      0.229    B/op
+
+PrintingBenchmark.printFoosC:gc.alloc.rate.norm       thrpt   20   425240.419 ±      0.810    B/op
+PrintingBenchmark.printFoosA:gc.alloc.rate.norm       thrpt   20   621288.585 ±   1069.068    B/op
+PrintingBenchmark.printFoosP:gc.alloc.rate.norm       thrpt   20   351360.184 ±      0.356    B/op
+PrintingBenchmark.printFoosPico:gc.alloc.rate.norm    thrpt   20   431268.348 ±   1058.404    B/op
+PrintingBenchmark.printFoosS:gc.alloc.rate.norm       thrpt   20   372992.228 ±      0.442    B/op
+
+PrintingBenchmark.printIntsC:gc.alloc.rate.norm       thrpt   20    74464.067 ±      7.127    B/op
+PrintingBenchmark.printIntsA:gc.alloc.rate.norm       thrpt   20   239712.107 ±      0.206    B/op
+PrintingBenchmark.printIntsP:gc.alloc.rate.norm       thrpt   20    24144.025 ±      0.048    B/op
+PrintingBenchmark.printIntsPico:gc.alloc.rate.norm    thrpt   20    95472.072 ±      0.140    B/op
+PrintingBenchmark.printIntsS:gc.alloc.rate.norm       thrpt   20    24048.032 ±      0.062    B/op</code></pre>
+        <p>The <code>Foos</code> benchmarks work with a map containing case class values, and the <code>Ints</code> ones are an array
+        of integers. <code>C</code> suffixes indicate circe&#39;s throughput, <code>A</code> is for Argonaut, <code>P</code> is for
+        <a href="https://www.playframework.com/documentation/2.4.x/ScalaJson">play-json</a>, <code>Pico</code> is for <a href="https://github.com/netvl/picopickle">picopickle</a>, and <code>S</code> is for
+        <a href="https://github.com/spray/spray-json">spray-json</a>. Note that spray-json&#39;s approach to failure handling is different from the
+        approaches of the other libraries listed here (it simply throws exceptions), and this difference
+        should be taken into account when comparing its results with the others.</p>
+
+        
+<hr class="footer-rule"/>
+<footer>
+  Site generated by <a href="https://typelevel.org/Laika/">Laika</a> with the Helium theme.
+</footer>
+
+
+      </main>
+
+    </div>
+
+  </body>
+
+</html>
